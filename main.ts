@@ -1,4 +1,3 @@
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
-const file = readdirSync('/input')[0];
-const rows = readFileSync('/input/' + file, 'utf8').split('\n');
-writeFileSync('/output/' + file.slice(0, -2) + 'out', rows.slice(1, -1).map(line => JSON.stringify(rows[0].split('.').reduce((node, key) => node instanceof Object && !(node instanceof Array) && Object.hasOwn(node, key) ? node[key] : null, JSON.parse(line)))).join('\n') + '\n');
+const argv = readFileSync('/input/' + readdirSync('/input')[0], 'utf8').split('\n');
+writeFileSync('/output/' + readdirSync('/input')[0].slice(0, - 2) + 'out', argv.slice(1, - 1) .map((line) => JSON.stringify(argv[0].split('.').reduce((a, node) => JSON.stringify(a) >'z'? new Map( Object.entries(a)).get(node) ?? null: null, JSON.parse(line)))).join('\n') + '\n')
